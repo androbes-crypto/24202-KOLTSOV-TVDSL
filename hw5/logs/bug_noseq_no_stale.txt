@@ -1,0 +1,106 @@
+warning: -i or -I work for safety properties only
+pan: ltl formula no_stale
+pan:1: assertion violated  !( !( !(stale))) (at depth 75)
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 76
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 76
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 74
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 71
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 71
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 71
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 69
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 69
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 66
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 66
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 66
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 65
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 62
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 62
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 61
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 61
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 61
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 57
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 57
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 55
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 52
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 52
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 52
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 50
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 50
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 47
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 47
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 47
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 46
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 43
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 43
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 42
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 42
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 42
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (no_stale)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 64 byte, depth reached 82, errors: 34
+      713 states, stored
+     1093 states, matched
+     1806 transitions (= stored+matched)
+      374 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.063	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.811	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.002	memory used for DFS stack (-m42)
+  128.730	total actual memory usage
+
+
+unreached in proctype Client
+	(0 of 41 states)
+unreached in proctype Server
+	reqresp.pml:70, state 16, "-end-"
+	(1 of 16 states)
+unreached in claim no_stale
+	_spin_nvr.tmp:17, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 0 seconds

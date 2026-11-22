@@ -1,0 +1,42 @@
+=== main (параметры по умолчанию)
+  answer_after_request       выполняется состояний: 1983
+  no_stale                   выполняется состояний: 1983
+  retry_bound                выполняется состояний: 1983
+  fail_only_after_retries    выполняется состояний: 1983
+  finish                     выполняется состояний: 3587
+  always_answered            НАРУШЕНО состояний: 2800
+=== bug_noseq -DBUG_NOSEQ
+  answer_after_request       НАРУШЕНО состояний: 840
+  no_stale                   НАРУШЕНО состояний: 713
+  retry_bound                выполняется состояний: 2977
+  fail_only_after_retries    выполняется состояний: 2977
+  finish                     выполняется состояний: 5088
+  always_answered            НАРУШЕНО состояний: 3377
+=== bug_nolimit -DBUG_NOLIMIT
+  answer_after_request       выполняется состояний: 336
+  no_stale                   выполняется состояний: 336
+  retry_bound                выполняется состояний: 336
+  fail_only_after_retries    выполняется состояний: 336
+  finish                     НАРУШЕНО состояний: 32
+  always_answered            НАРУШЕНО состояний: 32
+=== seq2 -DSEQ=2
+  answer_after_request       НАРУШЕНО состояний: 1788
+  no_stale                   НАРУШЕНО состояний: 1684
+  retry_bound                выполняется состояний: 2337
+  fail_only_after_retries    выполняется состояний: 2337
+  finish                     выполняется состояний: 4045
+  always_answered            НАРУШЕНО состояний: 2904
+=== wrap -DNREQ=5 -DSEQ=4
+  answer_after_request       НАРУШЕНО состояний: 11086
+  no_stale                   НАРУШЕНО состояний: 10982
+  retry_bound                выполняется состояний: 12464
+  fail_only_after_retries    выполняется состояний: 12464
+  finish                     выполняется состояний: 22279
+  always_answered            НАРУШЕНО состояний: 16491
+=== big -DNREQ=6 -DSEQ=6
+  answer_after_request       выполняется состояний: 22703
+  no_stale                   выполняется состояний: 22703
+  retry_bound                выполняется состояний: 22703
+  fail_only_after_retries    выполняется состояний: 22703
+  finish                     выполняется состояний: 41388
+  always_answered            НАРУШЕНО состояний: 31619

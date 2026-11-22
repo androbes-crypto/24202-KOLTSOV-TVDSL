@@ -81,13 +81,11 @@ def run_snapshots(update=False):
     return results
 
 
-# Портим корректные программы (удаляем, вставляем, переставляем токены) и проверяем,
-# что парсер на них не зацикливается и не падает.
 def run_fuzz(count=2000, seed=2026):
     rnd = random.Random(seed)
     corpus = []
     for case in load_cases(TESTS / "positive.txt"):
-        tokens = lex(case["text"])[0][:-1]  # без EOF
+        tokens = lex(case["text"])[0][:-1]
         if tokens:
             corpus.append(tokens)
     pool = [t for tokens in corpus for t in tokens]
@@ -105,7 +103,6 @@ def run_fuzz(count=2000, seed=2026):
                 j = rnd.randrange(len(toks))
                 toks[j], toks[k - 1] = toks[k - 1], toks[j]
         if n % 10 == 0:
-            # иногда — просто случайный набор токенов
             toks = [rnd.choice(pool) for _ in range(rnd.randint(0, 60))]
         line = toks[-1].line if toks else 1
         col = toks[-1].col + 1 if toks else 1

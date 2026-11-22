@@ -1,6 +1,3 @@
-# Трёхадресный код (TAC).
-# Операнд — либо имя переменной (str), либо константа (int или bool).
-
 VALUE_OPS = ("copy", "binop", "unop", "load", "update", "length")
 
 
@@ -17,19 +14,18 @@ def show(x):
 
 
 def same(a, b):
-    # True == 1 в Python, поэтому сравниваем ещё и тип
     return type(a) is type(b) and a == b
 
 
 class Instr:
     def __init__(self, op, dst=None, args=None, sym=None, target=None, func=None, dsts=None):
-        self.op = op            # вид инструкции, см. README
-        self.dst = dst          # куда пишем результат
-        self.args = args or []  # операнды
-        self.sym = sym          # знак операции: + - * < ...
-        self.target = target    # метка (label, goto, if)
-        self.func = func        # имя функции (call)
-        self.dsts = dsts        # результаты вызова (call)
+        self.op = op
+        self.dst = dst
+        self.args = args or []
+        self.sym = sym
+        self.target = target
+        self.func = func
+        self.dsts = dsts
 
     def defs(self):
         if self.op in VALUE_OPS:
@@ -104,11 +100,11 @@ def operand_json(x):
 class Function:
     def __init__(self, name, params, results, types, temps):
         self.name = name
-        self.params = params    # [(имя, тип)]
-        self.results = results  # [(имя, тип)]
-        self.types = types      # имя -> тип для всех переменных и временных
-        self.temps = temps      # множество имён временных
-        self.body = []          # список Instr
+        self.params = params
+        self.results = results
+        self.types = types
+        self.temps = temps
+        self.body = []
 
     def clone(self):
         f = Function(self.name, list(self.params), list(self.results), dict(self.types), set(self.temps))

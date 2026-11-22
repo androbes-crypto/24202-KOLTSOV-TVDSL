@@ -1,4 +1,3 @@
-# Подключение лексера из HW1: таблица ДКА строится по tokens.spec, токены получают строку и столбец.
 import os
 import sys
 from pathlib import Path
@@ -18,7 +17,6 @@ if str(HW1) not in sys.path:
 import funnylex.build
 from funnylex.lexer import DFALexer
 
-# как показывать токены в сообщениях об ошибках
 TOKEN_NAMES = {
     "IDENT": "идентификатор",
     "INT": "число",
@@ -87,7 +85,6 @@ class Diagnostic(NamedTuple):
 
 
 def build_table(force=False):
-    # пересобираем таблицу, если её нет или tokens.spec новее
     if force or not TABLE.exists() or TABLE.stat().st_mtime < SPEC.stat().st_mtime:
         result = funnylex.build.build(str(SPEC))
         funnylex.build.write_all(result, str(BUILD))
@@ -105,7 +102,6 @@ def get_lexer():
 
 
 def position(text, offset):
-    # строка и столбец считаются с 1
     line = text.count("\n", 0, offset) + 1
     line_start = text.rfind("\n", 0, offset) + 1
     return line, offset - line_start + 1
@@ -114,7 +110,6 @@ def position(text, offset):
 def lex(text):
     tokens = []
     diags = []
-    # подряд идущие символы вне ASCII выдаём одной ошибкой
     bad_start = None
     bad_text = ""
     bad_end = -1
@@ -134,7 +129,6 @@ def lex(text):
         elif t.type == "ERROR" and t.error == "BAD_INT":
             diags.append(Diagnostic(line, col, f"лексическая ошибка: неверное число '{t.lexeme}': "
                                                f"ведущие нули запрещены"))
-            # парсеру всё равно отдаём число, чтобы не было лишних ошибок
             tokens.append(Token("INT", t.lexeme, line, col, t.offset))
         elif t.type == "ERROR":
             diags.append(Diagnostic(line, col, f"лексическая ошибка: неожиданный символ {t.lexeme!r}"))

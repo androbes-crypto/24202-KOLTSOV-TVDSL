@@ -1,0 +1,207 @@
+ltl answer_after_request: [] ((! ((cst==DONE))) || (served))
+ltl no_stale: [] (! (stale))
+ltl retry_bound: [] ((retries<=2))
+ltl fail_only_after_retries: [] ((! ((cst==FAIL))) || ((retries==2)))
+ltl finish: [] ((! ((cst==WAIT))) || (<> (((cst==DONE)) || ((cst==FAIL)))))
+ltl always_answered: [] ((! ((cst==WAIT))) || (<> ((cst==DONE))))
+starting claim 7
+Never claim moves to line 51	[(1)]
+  2:	proc  0 (Client:1) reqresp.pml:29 (state 1)	[((round<3))]
+  4:	proc  0 (Client:1) reqresp.pml:30 (state 2)	[cst = WAIT]
+		cst = WAIT
+  4:	proc  0 (Client:1) reqresp.pml:30 (state 3)	[retries = 0]
+		cst = WAIT
+  4:	proc  0 (Client:1) reqresp.pml:30 (state 4)	[served = 0]
+		cst = WAIT
+  6:	proc  0 (Client:1) reqresp.pml:31 (state 6)	[req!cur,round]
+		queue 1 (req): [0,0]
+  8:	proc  1 (Server:1) reqresp.pml:62 (state 1)	[req?s,r]
+		queue 1 (req): 
+		Server(1):r = 0
+		Server(1):s = 0
+  9:	proc  1 (Server:1) reqresp.pml:64 (state 2)	[((r==round))]
+		queue 1 (req): 
+  9:	proc  1 (Server:1) reqresp.pml:64 (state 3)	[served = 1]
+		queue 1 (req): 
+		served = 1
+ 11:	proc  1 (Server:1) reqresp.pml:68 (state 9)	[ack!s,r]
+		queue 1 (req): 
+		queue 2 (ack): [0,0]
+ 13:	proc  0 (Client:1) reqresp.pml:33 (state 10)	[ack?s,r]
+		queue 1 (req): 
+		queue 2 (ack): 
+		Client(0):r = 0
+		Client(0):s = 0
+ 15:	proc  0 (Client:1) reqresp.pml:36 (state 11)	[(1)]
+		queue 1 (req): 
+		queue 2 (ack): 
+ 17:	proc  0 (Client:1) reqresp.pml:40 (state 12)	[stale = (r!=round)]
+		queue 1 (req): 
+		queue 2 (ack): 
+ 17:	proc  0 (Client:1) reqresp.pml:40 (state 13)	[cst = DONE]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cst = DONE
+ 19:	proc  0 (Client:1) reqresp.pml:51 (state 32)	[cur = ((cur+1)%4)]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cur = 1
+ 19:	proc  0 (Client:1) reqresp.pml:51 (state 33)	[round = (round+1)]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cur = 1
+		round = 1
+ 19:	proc  0 (Client:1) reqresp.pml:51 (state 34)	[cst = IDLE]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cst = IDLE
+		cur = 1
+		round = 1
+ 21:	proc  0 (Client:1) reqresp.pml:29 (state 1)	[((round<3))]
+		queue 1 (req): 
+		queue 2 (ack): 
+ 23:	proc  0 (Client:1) reqresp.pml:30 (state 2)	[cst = WAIT]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cst = WAIT
+ 23:	proc  0 (Client:1) reqresp.pml:30 (state 3)	[retries = 0]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cst = WAIT
+ 23:	proc  0 (Client:1) reqresp.pml:30 (state 4)	[served = 0]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cst = WAIT
+		served = 0
+ 25:	proc  0 (Client:1) reqresp.pml:31 (state 6)	[req!cur,round]
+		queue 1 (req): [1,1]
+		queue 2 (ack): 
+ 27:	proc  1 (Server:1) reqresp.pml:62 (state 1)	[req?s,r]
+		queue 1 (req): 
+		queue 2 (ack): 
+		Server(1):r = 1
+		Server(1):s = 1
+ 28:	proc  1 (Server:1) reqresp.pml:64 (state 2)	[((r==round))]
+		queue 1 (req): 
+		queue 2 (ack): 
+ 28:	proc  1 (Server:1) reqresp.pml:64 (state 3)	[served = 1]
+		queue 1 (req): 
+		queue 2 (ack): 
+		served = 1
+ 30:	proc  1 (Server:1) reqresp.pml:68 (state 9)	[ack!s,r]
+		queue 1 (req): 
+		queue 2 (ack): [1,1]
+ 32:	proc  0 (Client:1) reqresp.pml:33 (state 10)	[ack?s,r]
+		queue 1 (req): 
+		queue 2 (ack): 
+		Client(0):r = 1
+		Client(0):s = 1
+ 34:	proc  0 (Client:1) reqresp.pml:36 (state 11)	[(1)]
+		queue 1 (req): 
+		queue 2 (ack): 
+ 36:	proc  0 (Client:1) reqresp.pml:40 (state 12)	[stale = (r!=round)]
+		queue 1 (req): 
+		queue 2 (ack): 
+ 36:	proc  0 (Client:1) reqresp.pml:40 (state 13)	[cst = DONE]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cst = DONE
+ 38:	proc  0 (Client:1) reqresp.pml:51 (state 32)	[cur = ((cur+1)%4)]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cur = 2
+ 38:	proc  0 (Client:1) reqresp.pml:51 (state 33)	[round = (round+1)]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cur = 2
+		round = 2
+ 38:	proc  0 (Client:1) reqresp.pml:51 (state 34)	[cst = IDLE]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cst = IDLE
+		cur = 2
+		round = 2
+ 40:	proc  0 (Client:1) reqresp.pml:29 (state 1)	[((round<3))]
+		queue 1 (req): 
+		queue 2 (ack): 
+ 42:	proc  0 (Client:1) reqresp.pml:30 (state 2)	[cst = WAIT]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cst = WAIT
+ 42:	proc  0 (Client:1) reqresp.pml:30 (state 3)	[retries = 0]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cst = WAIT
+ 42:	proc  0 (Client:1) reqresp.pml:30 (state 4)	[served = 0]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cst = WAIT
+		served = 0
+Never claim moves to line 50	[((!(!((cst==WAIT)))&&!((cst==DONE))))]
+ 44:	proc  0 (Client:1) reqresp.pml:31 (state 7)	[(1)]
+		queue 1 (req): 
+		queue 2 (ack): 
+Never claim moves to line 55	[(!((cst==DONE)))]
+ 46:	proc  0 (Client:1) reqresp.pml:47 (state 20)	[((retries<2))]
+		queue 1 (req): 
+		queue 2 (ack): 
+ 48:	proc  0 (Client:1) reqresp.pml:47 (state 21)	[retries = (retries+1)]
+		queue 1 (req): 
+		queue 2 (ack): 
+		retries = 1
+ 50:	proc  0 (Client:1) reqresp.pml:47 (state 23)	[(1)]
+		queue 1 (req): 
+		queue 2 (ack): 
+ 52:	proc  0 (Client:1) reqresp.pml:47 (state 20)	[((retries<2))]
+		queue 1 (req): 
+		queue 2 (ack): 
+ 54:	proc  0 (Client:1) reqresp.pml:47 (state 21)	[retries = (retries+1)]
+		queue 1 (req): 
+		queue 2 (ack): 
+		retries = 2
+ 56:	proc  0 (Client:1) reqresp.pml:47 (state 23)	[(1)]
+		queue 1 (req): 
+		queue 2 (ack): 
+ 58:	proc  0 (Client:1) reqresp.pml:48 (state 26)	[((retries==2))]
+		queue 1 (req): 
+		queue 2 (ack): 
+ 60:	proc  0 (Client:1) reqresp.pml:48 (state 27)	[cst = FAIL]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cst = FAIL
+ 62:	proc  0 (Client:1) reqresp.pml:51 (state 32)	[cur = ((cur+1)%4)]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cur = 3
+ 62:	proc  0 (Client:1) reqresp.pml:51 (state 33)	[round = (round+1)]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cur = 3
+		round = 3
+ 62:	proc  0 (Client:1) reqresp.pml:51 (state 34)	[cst = IDLE]
+		queue 1 (req): 
+		queue 2 (ack): 
+		cst = IDLE
+		cur = 3
+		round = 3
+ 64:	proc  0 (Client:1) reqresp.pml:52 (state 36)	[else]
+		queue 1 (req): 
+		queue 2 (ack): 
+spin: trail ends after 64 steps
+#processes: 2
+		queue 1 (req): 
+		queue 2 (ack): 
+		cst = IDLE
+		cur = 3
+		round = 3
+		retries = 2
+		served = 0
+		stale = 0
+ 64:	proc  1 (Server:1) reqresp.pml:60 (state 13) <valid end state>
+		Server(1):r = 1
+		Server(1):s = 1
+ 64:	proc  0 (Client:1) reqresp.pml:54 (state 41) <valid end state>
+		Client(0):r = 1
+		Client(0):s = 1
+ 64:	proc  - (always_answered:1) _spin_nvr.tmp:54 (state 10)
+2 processes created

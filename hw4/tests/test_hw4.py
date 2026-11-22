@@ -43,7 +43,6 @@ class Cases(unittest.TestCase):
 
 class Cfg(unittest.TestCase):
     def test_lecture_example(self):
-        # лекция 6, слайд 11: четыре блока, b1 -> b2/b3 -> b4
         blocks = build_cfg(generate(LECTURE)[0].body)
         self.assertEqual(len(blocks), 4)
         self.assertEqual(blocks[0].succ, [("B2", "true"), ("B3", "false")])
@@ -70,7 +69,7 @@ class Coloring(unittest.TestCase):
     def test_conflicting_temps(self):
         f = generate("function f(a: int, b: int, c: int) returns (r: int)\n{\n  r = (a + b) * (b + c);\n}\n")[0]
         graph = interference(f)
-        self.assertIn("t2", graph["t1"])        # t1 = a + b ещё нужна, когда считается t2 = b + c
+        self.assertIn("t2", graph["t1"])
         self.assertEqual(len(set(greedy_coloring(graph).values())), 2)
 
 

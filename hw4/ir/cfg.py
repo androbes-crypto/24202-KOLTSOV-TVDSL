@@ -1,5 +1,3 @@
-# Базовые блоки, CFG, анализ живых переменных.
-
 EXIT = "exit"
 
 
@@ -7,13 +5,11 @@ class Block:
     def __init__(self, name, instrs):
         self.name = name
         self.instrs = instrs
-        self.succ = []  # [(имя блока или EXIT, "true"/"false"/"")]
+        self.succ = []
         self.pred = []
 
 
 def split_blocks(body):
-    # Лидеры: первая инструкция, метки, инструкция после перехода или return.
-    # Пару "if x goto L1; goto L2" оставляем в одном блоке, как в лекции.
     groups = []
     cur = []
     for k, ins in enumerate(body):
@@ -107,7 +103,6 @@ def dominators(blocks):
 
 
 def back_edges(blocks):
-    # ребро u -> v обратное, если v доминирует над u
     dom = dominators(blocks)
     edges = []
     for b in blocks:
@@ -129,7 +124,6 @@ def use_def(block):
 
 
 def liveness(blocks):
-    # in(v) = use(v) ∪ (out(v) \ def(v)),  out(v) = ∪ in(s) по потомкам,  in(exit) = ∅
     live_in = {b.name: set() for b in blocks}
     live_out = {b.name: set() for b in blocks}
     ud = {b.name: use_def(b) for b in blocks}
@@ -151,7 +145,6 @@ def liveness(blocks):
 
 
 def live_after(block, out):
-    # живые переменные сразу после каждой инструкции блока
     live = set(out)
     result = [None] * len(block.instrs)
     for k in range(len(block.instrs) - 1, -1, -1):

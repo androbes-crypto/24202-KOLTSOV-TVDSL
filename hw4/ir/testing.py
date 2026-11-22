@@ -1,8 +1,3 @@
-# Прогон тестов из tests/.
-#   ir.txt   — программа и ожидаемый IR после всех оптимизаций
-#   run.txt  — программа и вызовы с ожидаемым результатом (проверяются до и после оптимизаций)
-#   кроме того, все программы (и positive.txt из HW3) запускаются на случайных входах:
-#   результат без оптимизаций должен совпасть с результатом после каждой оптимизации.
 import random
 from pathlib import Path
 
@@ -132,7 +127,7 @@ def check_equivalence(rnd, tries=30):
                     args = [random_value(t, rnd) for _, t in f.params]
                     r1 = run(funcs, f.name, args)
                     if r1[0] == "error" and r1[1] in (UNINIT, TOO_LONG):
-                        continue  # неопределённое поведение — сравнивать нечего
+                        continue
                     r2 = run(optimized, f.name, args)
                     if r1 != r2:
                         errors.append(f"{'+'.join(passes)}: {f.name}{args}: {outcome_text(r1)} != {outcome_text(r2)}")

@@ -1,5 +1,3 @@
-# Граф конфликтов временных и жадная раскраска (лекция 6, слайды 38-39).
-
 from .cfg import build_cfg, live_after, liveness
 
 
@@ -8,7 +6,6 @@ def temp_number(name):
 
 
 def interference(f):
-    # вершины — временные; ребро, если одна определяется, пока другая жива
     temps = set()
     for ins in f.body:
         temps.update(t for t in ins.defs() + ins.uses() if t in f.temps)
@@ -29,7 +26,6 @@ def interference(f):
 
 
 def greedy_coloring(graph):
-    # по убыванию степени; каждой вершине — наименьший цвет, которого нет у соседей
     order = sorted(graph, key=lambda t: (-len(graph[t]), temp_number(t)))
     color = {}
     for t in order:
@@ -48,7 +44,6 @@ def colors_count(color):
 
 
 def spilled(color, registers):
-    # если регистров меньше, чем цветов, лишние цвета уходят в память (на стек)
     if registers is None:
         return []
     return sorted([t for t, c in color.items() if c >= registers], key=temp_number)

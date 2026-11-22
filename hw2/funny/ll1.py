@@ -6,7 +6,6 @@ EPS = "ε"
 RESOLVED = {("else_part", "'else'"): "висячий else: выбираем 'else' (else относится к ближайшему if)"}
 
 
-# читает BNF между строками '== BNF ==' и '== END ==' в grammar.txt
 def load_bnf(path=ROOT / "grammar.txt"):
     text = open(path, encoding="utf-8").read()
     body = text.split("== BNF ==", 1)[1].split("== END ==", 1)[0]
@@ -37,7 +36,6 @@ def is_terminal(sym, rules):
     return sym not in rules
 
 
-# FIRST цепочки символов
 def first_of(seq, first, rules):
     out = set()
     for sym in seq:
@@ -52,7 +50,6 @@ def first_of(seq, first, rules):
     return out
 
 
-# FIRST и FOLLOW итерациями до неподвижной точки, затем поиск конфликтов LL(1)
 def analyze(rules, start):
     first = {a: set() for a in rules}
     changed = True
@@ -114,7 +111,6 @@ def show_alt(alt):
     return " ".join(alt)
 
 
-# все терминалы грамматики должны быть токенами из tokens.spec
 def check_terminals(rules):
     known = set(TOKEN_NAMES) | set(TOKEN_NAMES.values())
     bad = []

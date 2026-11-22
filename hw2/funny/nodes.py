@@ -2,7 +2,6 @@ import json
 
 
 class Node:
-    # at — токен, по которому берётся позиция узла
     def __init__(self, kind, at, **fields):
         self.kind = kind
         if at is not None:
@@ -13,7 +12,6 @@ class Node:
             self.col = 0
         self.fields = fields
 
-    # поля узла доступны как атрибуты: node.left, node.body
     def __getattr__(self, name):
         try:
             return self.fields[name]

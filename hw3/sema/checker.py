@@ -22,7 +22,7 @@ LOGIC = {"&&", "||"}
 class Symbol:
     def __init__(self, name, kind, type_, node, annotated=True):
         self.name = name
-        self.kind = kind  # "param", "result" или "local"
+        self.kind = kind
         self.type = type_
         self.node = node
         self.line = node.line
@@ -40,7 +40,6 @@ class FunctionInfo:
         self.type = Func([p.type for p in params], [r.type for r in results])
 
 
-# Проверка программы: сначала собираем сигнатуры всех функций, потом проверяем тела.
 class Checker:
     def __init__(self):
         self.diags = []
@@ -118,7 +117,6 @@ class Checker:
             prune(sym.type).ref = ERROR
         self.annotate(info)
 
-    # все var функции заранее: чтобы различать "до объявления" и "не видна вне блока"
     def collect_decls(self, node):
         if isinstance(node, Node):
             if node.kind == "VarDecl":
@@ -129,7 +127,6 @@ class Checker:
             for x in node:
                 self.collect_decls(x)
 
-    # записываем типы в AST (поля type, inferred) и строки для --symbols
     def annotate(self, info):
         for node, t in self.typed:
             node.fields["type"] = show(t)
@@ -186,7 +183,6 @@ class Checker:
             return sym, ERROR
         return sym, sym.type
 
-    # x = e: при выводе типа первое присваивание задаёт тип x
     def assign_to(self, sym, value_type, at):
         if sym is None:
             return

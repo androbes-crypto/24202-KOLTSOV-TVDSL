@@ -1,6 +1,3 @@
-# Интерпретатор TAC: нужен, чтобы сравнить работу программы до и после оптимизаций.
-# int — 32 бита, переполнение по модулю 2^32 (funny.ru.md); деление как в JVM (idiv/irem).
-
 import json
 
 from .tac import is_var
@@ -110,7 +107,6 @@ class Interpreter:
                 check_index(a[0], a[1])
                 env[ins.dst] = a[0][a[1]]
             elif ins.op == "update":
-                # массивы неизменяемые: update возвращает новый кортеж
                 check_index(a[0], a[1])
                 env[ins.dst] = a[0][:a[1]] + (a[2],) + a[0][a[1] + 1:]
             elif ins.op == "length":
@@ -133,7 +129,6 @@ class Interpreter:
 
 
 def run(funcs, name, args):
-    # результат: ("ok", кортеж результатов) или ("error", описание ошибки)
     try:
         return "ok", Interpreter(funcs).call(name, args)
     except RunError as e:
@@ -157,7 +152,6 @@ def outcome_text(outcome):
 
 
 def parse_call(text):
-    # "f(1, true, [1, 2])" -> ("f", [1, True, (1, 2)])
     text = text.strip()
     if "(" not in text or not text.endswith(")"):
         raise ValueError(f"ожидался вызов вида f(1, [2, 3]), а получено {text!r}")

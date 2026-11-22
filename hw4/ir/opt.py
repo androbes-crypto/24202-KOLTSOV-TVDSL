@@ -1,11 +1,3 @@
-# Оптимизации TAC. Каждый проход меняет функцию и возвращает число сделанных замен.
-#
-#   const    распространение констант и копий внутри блока, свёртка констант
-#   alg      алгебраические упрощения
-#   cse      локальное исключение общих подвыражений
-#   unreach  удаление недостижимых блоков и лишних переходов
-#   dce      удаление мёртвого кода (по живым переменным)
-
 from .cfg import build_cfg, live_after, liveness, reachable
 from .interp import RunError, calc_binop, calc_unop
 from .tac import Instr, is_var, same
@@ -21,11 +13,9 @@ def ends_block(ins):
     return ins.op in ("goto", "if", "return")
 
 
-# ---------- const ----------
-
 def const_prop(f):
     count = 0
-    known = {}  # переменная -> константа или другая переменная с тем же значением
+    known = {}
     new_body = []
     for ins in f.body:
         if ins.op == "label":
@@ -33,20 +23,17 @@ def const_prop(f):
             new_body.append(ins)
             continue
 
-        # подставляем известные значения в операнды
         for k, a in enumerate(ins.args):
             if is_var(a) and a in known:
                 ins.args[k] = known[a]
                 count += 1
 
-        # сворачиваем, если все операнды константы
         ins, folded = fold(ins)
         count += folded
         if ins is None:
             continue
         new_body.append(ins)
 
-        # переменная переопределена: забываем всё, что с ней связано
         for d in ins.defs():
             known.pop(d, None)
             for k in list(known):
@@ -69,16 +56,14 @@ def fold(ins):
             else:
                 value = calc_unop(ins.sym, ins.args[0])
         except RunError:
-            return ins, 0  # деление на ноль оставляем: ошибка должна случиться при выполнении
+            return ins, 0
         return Instr("copy", dst=ins.dst, args=[value]), 1
     if ins.op == "if" and consts:
         if ins.args[0]:
             return Instr("goto", target=ins.target), 1
-        return None, 1  # if false goto L — просто убираем
+        return None, 1
     return ins, 0
 
-
-# ---------- alg ----------
 
 def simplify(ins):
     if ins.op != "binop":
@@ -112,7 +97,6 @@ def simplify(ins):
         return copy(a)
     if s == "/" and is_num(b, -1):
         return neg(a)
-    # x / x не заменяем на 1: при x == 0 должно быть деление на ноль
     if s == "%" and (is_num(b, 1) or is_num(b, -1)):
         return copy(0)
     if is_var(a) and a == b:
@@ -133,16 +117,13 @@ def algebraic(f):
     return count
 
 
-# ---------- cse ----------
-
 def operand_key(x):
     if is_var(x):
         return "v:" + x
-    return "c:" + str(x)  # str(True) = "True", str(1) = "1" — не путаются
+    return "c:" + str(x)
 
 
 def expr_key(ins):
-    # call не трогаем: про функцию неизвестно, что она чистая
     if ins.op not in ("binop", "unop", "load", "update", "length"):
         return None
     ops = [operand_key(a) for a in ins.args]
@@ -153,7 +134,7 @@ def expr_key(ins):
 
 def cse(f):
     count = 0
-    available = {}  # выражение -> переменная, в которой уже лежит его значение
+    available = {}
     for k, ins in enumerate(f.body):
         if ins.op == "label":
             available = {}
@@ -175,8 +156,6 @@ def cse(f):
     return count
 
 
-# ---------- unreach ----------
-
 def remove_unreachable(f):
     count = 0
     blocks = build_cfg(f.body)
@@ -188,7 +167,6 @@ def remove_unreachable(f):
         else:
             count += 1
 
-    # убираем goto на следующую метку и if, у которого обе ветки ведут туда же
     cleaned = []
     for k, ins in enumerate(body):
         next_labels = set()
@@ -205,7 +183,6 @@ def remove_unreachable(f):
             continue
         cleaned.append(ins)
 
-    # метки, на которые никто не переходит, тоже не нужны
     used = {ins.target for ins in cleaned if ins.op in ("goto", "if")}
     f.body = []
     for ins in cleaned:
@@ -216,18 +193,15 @@ def remove_unreachable(f):
     return count
 
 
-# ---------- dce ----------
-
 def can_remove(ins):
-    # x := e можно удалить, если x мёртвая, а e не может упасть (лекция 6)
     if ins.op in ("copy", "unop", "length"):
         return True
     if ins.op == "binop":
         if ins.sym in ("/", "%"):
             divisor = ins.args[1]
             return type(divisor) is int and divisor != 0
-        return True  # + - * по модулю 2^32 никогда не падают
-    return False  # load/update — выход за границы, call — что угодно
+        return True
+    return False
 
 
 def dce(f):
@@ -265,7 +239,6 @@ def parse_passes(text):
 
 
 def optimize(f, passes):
-    # гоняем включённые проходы по кругу, пока что-то меняется
     f = f.clone()
     stats = {p: 0 for p in passes}
     for _ in range(50):

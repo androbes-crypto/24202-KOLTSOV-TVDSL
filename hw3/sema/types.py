@@ -1,8 +1,3 @@
-# Типы Funny и унификация.
-#   int, bool, массивы T[], типы функций (только у функций),
-#   переменная типа (для вывода типов локальных) и тип-ошибка (чтобы не плодить сообщения).
-
-
 class Type:
     pass
 
@@ -39,13 +34,11 @@ class Func(Type):
 
 
 class Var(Type):
-    # переменная типа: ref становится известным типом после первого присваивания
     def __init__(self):
         self.ref = None
 
 
 def prune(t):
-    # идём по ссылкам переменных типа до настоящего типа
     while isinstance(t, Var) and t.ref is not None:
         t = t.ref
     return t
@@ -74,7 +67,6 @@ def show(t):
 
 
 def from_annotation(text):
-    # "int[][]" -> Array(Array(INT))
     base = text.rstrip("[]")
     if base == "int":
         t = INT

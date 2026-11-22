@@ -1,4 +1,3 @@
-# Генерация TAC из аннотированного AST (HW3).
 import os
 import sys
 from pathlib import Path
@@ -12,7 +11,7 @@ if not (HW3 / "sema").is_dir():
 if str(HW3) not in sys.path:
     sys.path.insert(0, str(HW3))
 
-from sema import check  # noqa: E402
+from sema import check
 
 
 class CompileError(Exception):
@@ -39,7 +38,7 @@ def find_decls(node, out):
 class Generator:
     def __init__(self, fn_node):
         self.fn = fn_node
-        self.names = {}     # (имя, позиция объявления) -> имя в IR
+        self.names = {}
         self.types = {}
         self.temps = set()
         self.reserved = set()
@@ -48,7 +47,6 @@ class Generator:
         self.code = []
 
     def declare(self, name, decl, type_):
-        # одинаковые имена бывают только в соседних блоках: второе станет x#2
         ir_name = name
         n = 1
         while ir_name in self.types:
@@ -101,7 +99,6 @@ class Generator:
             if s.init is not None:
                 self.expr_to(s.init, self.names[(s.name, pos(s))])
         elif s.kind == "Assign":
-            # a[i] = v уже обессахарено в HW2: a = Update(a, i, v)
             self.expr_to(s.value, self.names[(s.target, s.decl)])
         elif s.kind == "If":
             self.gen_if(s)
@@ -116,7 +113,7 @@ class Generator:
         elif s.kind == "Assert":
             self.emit("assert", args=[self.expr(s.cond)])
         elif s.kind == "Assume":
-            pass  # assume нужен только для верификации
+            pass
         elif s.kind == "CallStmt":
             args = [self.expr(a) for a in s.call.args]
             self.emit("call", func=s.call.name, args=args, dsts=[])
@@ -139,7 +136,6 @@ class Generator:
             self.stmt(s.orelse)
         self.label(end)
 
-    # условие как переходы: && и || вычисляются по короткой схеме
     def cond(self, e, yes, no):
         if e.kind == "Bool":
             self.emit("goto", target=yes if e.value else no)
@@ -159,7 +155,6 @@ class Generator:
             self.emit("if", args=[self.expr(e)], target=yes)
             self.emit("goto", target=no)
 
-    # возвращает операнд со значением e (константу, переменную или новую временную)
     def expr(self, e):
         if e.kind == "Int":
             return e.value
@@ -169,7 +164,6 @@ class Generator:
             return self.names[(e.name, e.decl)]
         return self.expr_to(e, None)
 
-    # вычисляет e в dst (если dst None — в новую временную)
     def expr_to(self, e, dst):
         if e.kind in ("Int", "Bool", "Var"):
             value = self.expr(e)
@@ -205,7 +199,6 @@ class Generator:
             raise ValueError("неизвестное выражение " + e.kind)
         return dst
 
-    # значение a && b / a || b:  t := a; если нужно, t := b
     def short_circuit(self, e, dst):
         t = self.new_temp("bool")
         rhs, end = self.new_labels("rhs", "end")

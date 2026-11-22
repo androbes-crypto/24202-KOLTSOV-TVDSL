@@ -1,4 +1,3 @@
-# Парсер Funny: рекурсивный спуск по EBNF из grammar.txt, ошибки — в режиме паники (P03).
 from .lexer import TOKEN_NAMES, Diagnostic, lex
 from .nodes import Node
 
@@ -12,7 +11,6 @@ MULOPS = {"STAR", "SLASH", "PERCENT"}
 
 
 class ParserLoop(RuntimeError):
-    # бросается, если парсер слишком долго стоит на месте (защита от зацикливания)
     pass
 
 
@@ -53,7 +51,6 @@ class Parser:
             return f"найдено число {tok.lexeme}"
         return f"найдено '{tok.lexeme}'"
 
-    # после первой ошибки молчим, пока не дойдём до точки синхронизации
     def error(self, tok, message):
         if self.panic:
             return
@@ -71,7 +68,6 @@ class Parser:
         self.expected(what or TOKEN_NAMES.get(kind, kind))
         return None
 
-    # пропускаем токены до одного из kinds
     def sync(self, kinds):
         while not self.at("EOF", *kinds):
             self.advance()
@@ -277,7 +273,6 @@ class Parser:
                     value=self.desugar_update(Node("Var", name, name=name.lexeme), indices, value, eq),
                     sugar="array-update")
 
-    # a[i][j] = v  ->  a = Update(a, i, Update(a[i], j, v))
     def desugar_update(self, array, indices, value, at):
         if not indices:
             return value

@@ -17,7 +17,6 @@ def read(path):
 
 
 def load(args):
-    # None, если в программе синтаксические или семантические ошибки
     passes = parse_passes(args.opt)
     try:
         return compile_program(read(args.file), passes)

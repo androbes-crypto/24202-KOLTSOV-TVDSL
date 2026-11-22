@@ -1,4 +1,3 @@
-
 from .checker import ROOT, check
 
 TESTS = ROOT / "tests"
@@ -43,7 +42,6 @@ def save_cases(path, cases):
     path.write_text("\n".join(blocks), encoding="utf-8")
 
 
-# выражения без типа в аннотированном AST (их быть не должно)
 def untyped_expressions(node, out=None):
     if out is None:
         out = []

@@ -1,0 +1,108 @@
+warning: -i or -I work for safety properties only
+pan: ltl formula always_answered
+pan:1: acceptance cycle (at depth 119)
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 122
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 122
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 120
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 120
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 113
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 113
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 111
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 111
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 107
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 107
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 105
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 105
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 92
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 92
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 90
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 90
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 90
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 88
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 88
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 88
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 88
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 88
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 88
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 82
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 82
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 80
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 80
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 80
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 73
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 73
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 71
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 71
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 67
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 67
+pan: wrote reqresp.pml.trail
+pan: reducing search depth to 65
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (always_answered)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 64 byte, depth reached 120, errors: 35
+     3377 states, stored (5301 visited)
+    18627 states, matched
+    23928 transitions (= visited+matched)
+     4509 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.296	equivalent memory usage for states (stored*(State-vector + overhead))
+    1.005	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    0.004	memory used for DFS stack (-m65)
+  128.925	total actual memory usage
+
+
+unreached in proctype Client
+	(0 of 41 states)
+unreached in proctype Server
+	reqresp.pml:70, state 16, "-end-"
+	(1 of 16 states)
+unreached in claim always_answered
+	_spin_nvr.tmp:57, state 13, "-end-"
+	(1 of 13 states)
+
+pan: elapsed time 0.01 seconds

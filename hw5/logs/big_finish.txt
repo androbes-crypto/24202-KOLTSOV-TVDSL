@@ -1,0 +1,39 @@
+warning: -i or -I work for safety properties only
+pan: ltl formula finish
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (finish)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 64 byte, depth reached 237, errors: 0
+    41388 states, stored (60073 visited)
+   507650 states, matched
+   567723 transitions (= visited+matched)
+   138307 atomic steps
+hash conflicts:       578 (resolved)
+
+Stats on memory usage (in Megabytes):
+    3.631	equivalent memory usage for states (stored*(State-vector + overhead))
+    2.720	actual memory usage for states (compression: 74.91%)
+         	state-vector as stored = 41 byte + 28 byte overhead
+  128.000	memory used for hash table (-w24)
+    0.534	memory used for DFS stack (-m10000)
+  131.171	total actual memory usage
+
+
+unreached in proctype Client
+	(0 of 41 states)
+unreached in proctype Server
+	reqresp.pml:70, state 16, "-end-"
+	(1 of 16 states)
+unreached in claim finish
+	_spin_nvr.tmp:46, state 13, "-end-"
+	(1 of 13 states)
+
+pan: elapsed time 0.09 seconds
+pan: rate 667477.78 states/second
