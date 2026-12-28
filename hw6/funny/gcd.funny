@@ -1,0 +1,18 @@
+gcd(a: int, b: int) returns (res: int)
+    requires a > 0 and b > 0
+    ensures  res == gcd_math(a, b)
+uses x: int, y: int
+{
+    x = a;
+    y = b;
+    while (x != y)
+        invariant (x > 0 and y > 0 and gcd_math(x, y) == gcd_math(a, b))
+    {
+        if (x > y) {
+            x = x - y;
+        } else {
+            y = y - x;
+        }
+    }
+    res = x;
+}

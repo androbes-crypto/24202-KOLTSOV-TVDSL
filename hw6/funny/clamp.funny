@@ -1,0 +1,17 @@
+clamp(x: int, lo: int, hi: int) returns (res: int)
+    requires lo <= hi
+    ensures  lo <= res and res <= hi
+             and (x < lo -> res == lo)
+             and (x > hi -> res == hi)
+             and (lo <= x and x <= hi -> res == x)
+{
+    if (x < lo) {
+        res = lo;
+    } else {
+        if (x > hi) {
+            res = hi;
+        } else {
+            res = x;
+        }
+    }
+}

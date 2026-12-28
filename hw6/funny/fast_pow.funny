@@ -1,0 +1,20 @@
+fast_pow(x: int, n: int) returns (res: int)
+    requires n >= 0
+    ensures  res == pow(x, n)
+uses base: int, exp: int
+{
+    res = 1;
+    base = x;
+    exp = n;
+    while (exp > 0)
+        invariant (exp >= 0 and res * pow(base, exp) == pow(x, n))
+    {
+        if (exp % 2 == 1) {
+            res = res * base;
+        } else {
+            skip;
+        }
+        base = base * base;
+        exp = exp / 2;
+    }
+}
