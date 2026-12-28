@@ -1,0 +1,82 @@
+divmod(a:int, b:int) requires a >= 0 and b > 0 returns q:int, r:int
+    ensures a == q * b + r and 0 <= r and r < b {
+    q = 0;
+    r = a;
+    while (r >= b) invariant a == q * b + r and r >= 0 {
+        r = r - b;
+        q = q + 1;
+    }
+}
+
+both(a:int[]) returns x:int, y:int {
+    b = a;
+    b[0] = 42;
+    x = a[0];
+    y = b[0];
+}
+
+countdown(n:int) returns r:int uses i {
+    i = n;
+    r = 0;
+    while (i > 0) {
+        i = i - 1;
+        r = r + 1;
+    }
+}
+
+folded() returns r:int {
+    t = 2 + 3;
+    r = t * 4 - 20 / 5;
+}
+
+deaddiv(x:int) returns r:int {
+    u = 1 / x;
+    r = 5;
+}
+
+guard(x:int) returns r:int {
+    if (x != 0 and 6 / x > 1) r = 1; else r = 0;
+}
+
+implication(x:int) returns r:int {
+    if (x != 0 -> 9 / x > 2) r = 1; else r = 0;
+}
+
+inc(x:int) returns r:int { r = x + 1; }
+neg(x:int) returns r:int { r = -x; }
+divide(x:int, y:int) returns r:int { r = x / y; }
+read(a:int[], i:int) returns r:int { r = a[i]; }
+keep(a:int[]) returns r:int { u = a[0]; r = 1; }
+even(n:int) returns r:int { if (n == 0) r = 1; else r = odd(n - 1); }
+odd(n:int) returns r:int { if (n == 0) r = 0; else r = even(n - 1); }
+minint() returns r:int { r = -2147483648 / -1; }
+alias(x:int, y:int) returns r:int {
+    i = x;
+    j = y;
+    i,j = divmod(i,j);
+    r = i * 10 + j;
+}
+
+find(a:int[], n:int) requires exists(i:int | i >= 0 and i < length(a) and a[i] == n)
+    returns r:int {
+    i = 0;
+    while (i < length(a) and a[i] != n) i = i + 1;
+    r = i;
+}
+
+order(x:int, a:int[]) returns r:int {
+    r = divide(1 / x, a[0]);
+}
+
+early(x:int) returns r:int {
+    if (x == 0 or 10 / x > 2) r = 1; else r = 0;
+}
+
+wide() returns r:int { r = 2147483647 + 1; }
+
+summin(a:int[]) returns r:int {
+    left = a;
+    right = left;
+    right[1] = -3;
+    r = left[1] + right[1];
+}

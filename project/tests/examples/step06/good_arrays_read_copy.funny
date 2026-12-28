@@ -1,0 +1,5 @@
+head(a:int[]) returns h:int {
+
+    b = a;
+    h = b[0];
+}

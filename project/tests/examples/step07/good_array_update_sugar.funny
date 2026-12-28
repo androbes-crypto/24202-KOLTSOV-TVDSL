@@ -1,0 +1,6 @@
+setfirst(a:int[]) returns b:int[] {
+    b = a;
+    b[0] = 42;
+}
+
+

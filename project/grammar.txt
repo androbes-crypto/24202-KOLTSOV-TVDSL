@@ -1,0 +1,31 @@
+module       = definition { definition } ;
+definition   = id "(" [ params ] ")" ( formula | function ) ;
+formula      = "=>" predicate [ ";" ] ;
+function     = [ "requires" predicate ] "returns" params
+               [ "ensures" predicate ] [ "uses" locals ] statement ;
+params       = param { "," param } ;
+param        = id ":" type ;
+locals       = local { "," local } ;
+local        = id [ ":" type ] ;
+type         = "int" [ "[" "]" ] ;
+statement    = "{" { statement } "}"
+             | "if" "(" condition ")" statement [ "else" statement ]
+             | "while" "(" condition ")" [ "invariant" predicate ] statement
+             | ( "assert" | "assume" ) predicate ";"
+             | id { "[" expr "]" } "=" expr ";"
+             | id "," id { "," id } "=" call ";" ;
+call         = id "(" [ expr { "," expr } ] ")" ;
+expr         = term { ( "+" | "-" ) term } ;
+term         = unary { ( "*" | "/" ) unary } ;
+unary        = "-" unary | primary { "[" expr "]" } ;
+primary      = number | id | call | "length" "(" expr ")" | "(" expr ")" ;
+condition    = disjunction [ ( "->" | "→" ) condition ] ;
+disjunction  = conjunction { "or" conjunction } ;
+conjunction  = atom { "and" atom } ;
+atom         = "not" atom | "true" | "false" | "(" condition ")" | comparison ;
+comparison   = expr ( "==" | "!=" | "<" | "<=" | ">" | ">=" ) expr ;
+predicate    = condition with additional atoms formulaRef and quantifier ;
+formulaRef   = call ;
+quantifier   = ( "forall" | "exists" ) "(" param "|" predicate ")" ;
+id           = letter { letter | digit | "_" } ;
+number       = "0" | nonzero { digit } ;
